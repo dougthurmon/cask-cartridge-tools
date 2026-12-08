@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="A browser checklist of the products in the Cask &amp; Cartridge Model Y L Gear Shop post. Checks and notes stay on this device.">
+    <title>Cask &amp; Cartridge Gear Checklist</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23241c16'/%3E%3Crect x='3' y='11' width='10' height='2' fill='%23d7b56a'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#list">Skip to checklist</a>
+
+    <header class="site-header">
+      <p class="brand">Cask &amp; Cartridge</p>
+      <h1>Gear Checklist</h1>
+      <p class="lede">
+        Check an item when you own it or have it packed. Product names, categories,
+        fitment labels, and links are taken from the
+        <a id="post-link" href="https://caskcartridge.substack.com/p/model-y-l-gear-shop">Model Y L Gear Shop</a>
+        post. This page does not list prices.
+      </p>
+      <nav class="header-links" aria-label="Cask and Cartridge">
+        <a href="https://caskcartridge.substack.com/p/model-y-l-gear-shop">Gear Shop post</a>
+        <a href="https://caskcartridge.substack.com">Substack</a>
+        <a href="https://caskcartridge.substack.com/p/tesla-model-y-l-camping-gear-fitment">Fitment guide</a>
+        <a href="https://x.com/caskcartridge">X</a>
+      </nav>
+    </header>
+
+    <div class="wrap">
+      <p id="summary" class="summary">Loading product list…</p>
+
+      <ul class="legend">
+        <li><span class="pill fit-verified">Model Y L (verified)</span> Listing or maker names the Model Y L, YL, or six-seat.</li>
+        <li><span class="pill fit-juniper">Model Y 2025+ Juniper</span> Five-seat Juniper gear. Not a Model Y L fit.</li>
+        <li><span class="pill fit-universal">Universal</span> Not shaped to the vehicle.</li>
+      </ul>
+
+      <div class="toolbar">
+        <div class="progress-row">
+          <p id="progress-count" aria-live="polite">Loading checklist…</p>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <div
+          id="meter"
+          class="meter"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="0"
+          aria-valuenow="0"
+          aria-labelledby="progress-count"
+        >
+          <span id="meter-fill"></span>
+        </div>
+      </div>
+
+      <p id="storage-warning" class="warning" hidden>
+        This browser did not save the checklist. Checks and notes will last only until you leave the page.
+      </p>
+
+      <div class="tools">
+        <label class="search-label" for="search">Search</label>
+        <input id="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="Filter by product name">
+        <div class="filters" role="group" aria-label="Show">
+          <button type="button" id="filter-all" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" id="filter-open" data-filter="open" aria-pressed="false">Still open</button>
+          <button type="button" id="filter-marked" data-filter="marked" aria-pressed="false">Marked</button>
+        </div>
+        <p id="showing" class="showing" aria-hidden="true"></p>
+        <nav id="jumps" class="jumps" aria-label="Categories"></nav>
+      </div>
+
+      <main id="list"></main>
+      <p id="empty" class="empty" hidden>No products match this search or filter.</p>
+      <p id="load-error" class="warning" hidden></p>
+
+      <footer class="site-footer">
+        <p id="source-line"></p>
+        <p>
+          Product links are the affiliate links published on the Gear Shop post.
+          That post says Cask &amp; Cartridge earns from qualifying Amazon purchases.
+          Checks and notes stay in this browser (<code>localStorage</code>) and are not sent anywhere.
+        </p>
+        <p>
+          <a href="https://caskcartridge.substack.com/p/model-y-l-gear-shop">Gear Shop post</a>
+          ·
+          <a href="https://caskcartridge.substack.com">Substack</a>
+          ·
+          <a href="https://x.com/caskcartridge">X</a>
+        </p>
+      </footer>
+    </div>
+
+    <noscript>
+      <p class="warning wrap">This checklist needs JavaScript. It still runs only in your browser; nothing is uploaded.</p>
+    </noscript>
+
+    <script src="gear-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
